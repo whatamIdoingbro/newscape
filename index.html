@@ -1,0 +1,1148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4eb">
+  <meta name="description" content="Newscape — Your daily news and vocabulary digest.">
+  <title>Newscape — The Daily Digest</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #f7f4eb;
+      --ink: #1a1a1a;
+      --muted: #777269;
+      --line: #b8b0a0;
+      --accent: #823f30;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #dedbd2;
+      color: var(--ink);
+      font-family: var(--serif);
+      padding: 35px 18px;
+      min-height: 100vh;
+    }
+
+    .newspaper {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      background: var(--paper);
+      padding: 38px 55px 30px;
+      box-shadow: 0 8px 35px #00000017;
+      border: 1px solid #c8c1b3;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 10px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .masthead {
+      text-align: center;
+      padding: 20px 0 13px;
+    }
+
+    .masthead h1 {
+      font-size: clamp(55px, 10vw, 91px);
+      line-height: 1;
+      letter-spacing: -5px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .tagline {
+      font: 10px var(--sans);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-top: 13px;
+      color: var(--muted);
+    }
+
+    .double-rule {
+      border-top: 3px double var(--ink);
+      border-bottom: 1px solid var(--ink);
+      height: 7px;
+    }
+
+    .edition-info {
+      display: flex;
+      justify-content: space-between;
+      font: 10px var(--sans);
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      padding: 12px 0;
+      color: var(--muted);
+    }
+
+    .section-label {
+      font: 700 10px var(--sans);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .article {
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 25px 0;
+      margin-top: 7px;
+    }
+
+    .article-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 27px;
+    }
+
+    .meta-item {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .meta-item strong {
+      font-size: 13px;
+    }
+
+    .vocabulary {
+      padding: 16px 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .vocabulary-word {
+      font-size: 25px;
+      font-weight: 700;
+      margin: 10px 0 5px;
+    }
+
+    .vocabulary-meaning {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #48443e;
+    }
+
+    .headline-section {
+      padding: 23px 0 17px;
+    }
+
+    .headline {
+      font-size: clamp(25px, 4.5vw, 36px);
+      line-height: 1.27;
+      font-weight: 700;
+      margin: 13px 0 0;
+      letter-spacing: -.7px;
+    }
+
+    .description {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+
+    .description p {
+      font-size: 16px;
+      line-height: 1.85;
+      margin: 10px 0 0;
+      color: #37342e;
+      text-align: justify;
+    }
+
+    .article-source {
+      margin-top: 15px;
+      font: 10px var(--sans);
+      letter-spacing: 1px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .article-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+      padding: 24px 0 15px;
+    }
+
+    .btn {
+      border: 1px solid var(--ink);
+      padding: 12px 19px;
+      background: transparent;
+      color: var(--ink);
+      font: 600 11px var(--sans);
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: -2px;
+      margin-right: 7px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status {
+      text-align: center;
+      min-height: 19px;
+      font: 11px var(--sans);
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .footer {
+      border-top: 3px double var(--ink);
+      margin-top: 8px;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font: 9px var(--sans);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+    }
+
+    .loading-placeholder {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @media(max-width: 600px) {
+      body {
+        padding: 0;
+        background: var(--paper);
+      }
+
+      .newspaper {
+        padding: 24px 21px;
+        box-shadow: none;
+        border: none;
+      }
+
+      .masthead h1 { letter-spacing: -3px; }
+      .tagline { letter-spacing: 2px; font-size: 9px; }
+      .topline { font-size: 8px; letter-spacing: 1px; }
+      .edition-info { font-size: 8px; }
+      .meta-item { font-size: 12px; }
+      .meta-item strong { font-size: 11px; }
+      .controls { gap: 8px; }
+      .btn { padding: 12px 13px; font-size: 10px; }
+      .footer { font-size: 8px; letter-spacing: .8px; }
+    }
+
+    @media print {
+      body { padding: 0; background: white; }
+      .newspaper {
+        box-shadow: none;
+        border: none;
+        max-width: none;
+      }
+      .controls, .status { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+<main class="newspaper">
+
+  <div class="topline">
+    <span>Independent Daily Digest</span>
+    <span>Daily Edition</span>
+  </div>
+
+  <header class="masthead">
+    <h1>Newscape</h1>
+    <div class="tagline">A little knowledge, every day.</div>
+  </header>
+
+  <div class="double-rule"></div>
+
+  <div class="edition-info">
+    <span>Daily News & Vocabulary</span>
+    <span id="editionDate">Loading date...</span>
+  </div>
+
+  <div class="double-rule"></div>
+
+  <section class="article">
+
+    <div class="article-meta">
+      <div class="meta-item">
+        <strong>Date:</strong>
+        <span id="date">--.--.----</span>
+      </div>
+
+      <div class="meta-item">
+        <strong>Newspaper:</strong>
+        <span id="newspaper">Loading...</span>
+      </div>
+    </div>
+
+    <div class="vocabulary">
+      <div class="section-label">Word of the Day</div>
+      <div class="vocabulary-word loading-placeholder" id="word">
+        Discovering a new word...
+      </div>
+      <div class="vocabulary-meaning" id="meaning">
+        Finding its meaning...
+      </div>
+    </div>
+
+    <div class="headline-section">
+      <div class="section-label">The Most Compelling Headline Read</div>
+      <h2 class="headline" id="headline">
+        Finding today's inspiring story...
+      </h2>
+    </div>
+
+    <div class="description">
+      <div class="section-label">Description</div>
+      <p id="description">
+        Please wait while today's news is being collected.
+      </p>
+    </div>
+
+    <div class="article-source" id="source">
+      SOURCE: AWAITING NEWS FEED
+    </div>
+
+  </section>
+
+  <div class="controls">
+    <button class="btn primary" id="shuffleBtn" onclick="shuffleEdition()">
+      ↻ &nbsp; Shuffle Edition
+    </button>
+
+    <button class="btn" id="readBtn" onclick="readArticle()" disabled>
+      Read Full Article ↗
+    </button>
+
+    <button class="btn" id="copyBtn" onclick="copyDigest()">
+      Copy Digest
+    </button>
+  </div>
+
+  <div class="status" id="status" aria-live="polite">
+    Preparing your daily edition...
+  </div>
+
+  <footer class="footer">
+    <span>Newscape · Est. 2026</span>
+    <span>Read. Learn. Grow.</span>
+  </footer>
+
+</main>
+
+<script>
+"use strict";
+
+// =============================================
+// CONFIGURATION
+// =============================================
+
+const CONFIG = {
+
+  dictionaryURL:
+    "https://api.dictionaryapi.dev/api/v2/entries/en/",
+
+  wordAPIs: [
+    "https://random-word-api.herokuapp.com/word",
+    "https://random-word-api.vercel.app/api?words=1"
+  ],
+
+  // All these feeds belong to Indian newspapers.
+  // Stories themselves can be from anywhere in the world.
+
+  newsFeeds: [
+    {
+      newspaper: "The Hindu",
+      url: "https://www.thehindu.com/feeder/default.rss"
+    },
+    {
+      newspaper: "The Hindu",
+      url: "https://www.thehindu.com/news/international/feeder/default.rss"
+    },
+    {
+      newspaper: "The Indian Express",
+      url: "https://indianexpress.com/section/good-news/feed/"
+    },
+    {
+      newspaper: "The Indian Express",
+      url: "https://indianexpress.com/section/world/feed/"
+    },
+    {
+      newspaper: "The Indian Express",
+      url: "https://indianexpress.com/section/technology/science/feed/"
+    },
+    {
+      newspaper: "The Indian Express",
+      url: "https://indianexpress.com/section/sports/feed/"
+    },
+    {
+      newspaper: "The Times of India",
+      url: "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"
+    },
+    {
+      newspaper: "The Times of India",
+      url: "https://timesofindia.indiatimes.com/rssfeeds/-2128672765.cms"
+    },
+    {
+      newspaper: "The Times of India",
+      url: "https://timesofindia.indiatimes.com/rssfeeds/913168846.cms"
+    }
+  ],
+
+  fallbackWords: [
+    {
+      word: "Resilience",
+      meaning: "The ability to recover quickly from difficulties and adapt to challenges."
+    },
+    {
+      word: "Perseverance",
+      meaning: "Continued effort and determination despite difficulties or obstacles."
+    },
+    {
+      word: "Innovation",
+      meaning: "The introduction of new ideas, methods, or creative solutions."
+    },
+    {
+      word: "Altruism",
+      meaning: "The selfless concern for the well-being and happiness of others."
+    },
+    {
+      word: "Diligence",
+      meaning: "Careful and persistent effort in carrying out a task."
+    },
+    {
+      word: "Benevolent",
+      meaning: "Well-meaning and kindly; showing a desire to do good."
+    },
+    {
+      word: "Tenacity",
+      meaning: "The quality of being determined and persistent."
+    },
+    {
+      word: "Prudent",
+      meaning: "Acting with careful judgment and thoughtful consideration."
+    },
+    {
+      word: "Eloquent",
+      meaning: "Fluent or persuasive in speaking or writing."
+    },
+    {
+      word: "Magnanimous",
+      meaning: "Generous and forgiving, especially towards a rival or someone less powerful."
+    },
+    {
+      word: "Astute",
+      meaning: "Having the ability to accurately assess situations and make good decisions."
+    },
+    {
+      word: "Empathy",
+      meaning: "The ability to understand and share another person's feelings."
+    }
+  ],
+
+  negativeKeywords: [
+    "murder", "killed", "death", "dead", "crash",
+    "accident", "attack", "assault", "rape",
+    "terror", "terrorist", "bomb", "explosion",
+    "disaster", "tragedy", "fatal", "injured",
+    "violence", "suicide", "robbery", "massacre",
+    "shooting", "kidnapped", "drowned", "war casualties",
+    "bodies found", "fire kills", "plane crash",
+    "earthquake kills", "victims killed"
+  ],
+
+  positiveKeywords: [
+    "wins", "victory", "gold medal", "champion",
+    "achievement", "innovation", "research",
+    "discovery", "scientist", "science", "education",
+    "students", "startup", "invention", "launch",
+    "sustainable", "environment", "conservation",
+    "community", "empowerment", "development",
+    "technology", "breakthrough", "award", "honour",
+    "honor", "record", "successful", "progress",
+    "inspiring", "initiative", "improves", "growth",
+    "renewable", "space", "robotics", "artificial intelligence",
+    "championship", "scholarship", "achievement",
+    "rescue operation", "restoration", "improvement",
+    "wildlife", "clean energy", "medical breakthrough",
+    "helps", "helping", "creates", "creates jobs",
+    "first woman", "first ever", "youngest",
+    "sets record", "world record", "community project",
+    "good news", "positive impact", "breakthrough"
+  ]
+};
+
+// =============================================
+// APPLICATION STATE
+// =============================================
+
+let newsPool = [];
+let currentStory = null;
+let currentWord = null;
+let currentMeaning = null;
+
+let seenStories = new Set();
+let isLoading = false;
+
+const $ = id => document.getElementById(id);
+
+// =============================================
+// DATE
+// =============================================
+
+function updateDate() {
+  const now = new Date();
+
+  const day = String(now.getDate()).padStart(2, "0");
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const year = now.getFullYear();
+
+  const formatted = `${day}.${month}.${year}`;
+
+  $("date").textContent = formatted;
+  $("editionDate").textContent = formatted;
+}
+
+// =============================================
+// FETCH WITH TIMEOUT
+// =============================================
+
+async function fetchWithTimeout(url, timeout = 10000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    return await response.json();
+
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// =============================================
+// RANDOM WORD GENERATOR
+// =============================================
+
+async function getRandomWord() {
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+
+    try {
+      let word = null;
+
+      for (const api of CONFIG.wordAPIs) {
+        try {
+          const result = await fetchWithTimeout(api, 7000);
+
+          if (Array.isArray(result) &&
+              typeof result[0] === "string") {
+
+            word = result[0].trim().toLowerCase();
+
+            if (word) break;
+          }
+
+        } catch (error) {
+          console.warn("Word API failed:", error.message);
+        }
+      }
+
+      if (!word) continue;
+
+      const dictionary = await fetchWithTimeout(
+        CONFIG.dictionaryURL + encodeURIComponent(word),
+        8000
+      );
+
+      if (!Array.isArray(dictionary) || !dictionary.length) {
+        continue;
+      }
+
+      const definitions = [];
+
+      for (const entry of dictionary) {
+        for (const meaning of entry.meanings || []) {
+          for (const definition of meaning.definitions || []) {
+            if (definition.definition) {
+              definitions.push(definition.definition);
+            }
+          }
+        }
+      }
+
+      if (definitions.length) {
+        return {
+          word: word.charAt(0).toUpperCase() + word.slice(1),
+          meaning: definitions[0].replace(/\s+/g, " ").trim()
+        };
+      }
+
+    } catch (error) {
+      console.warn("Vocabulary attempt failed:", error);
+    }
+  }
+
+  const available = CONFIG.fallbackWords.filter(
+    item => item.word !== currentWord
+  );
+
+  return available[
+    Math.floor(Math.random() * available.length)
+  ] || CONFIG.fallbackWords[0];
+}
+
+// =============================================
+// CLEAN RSS CONTENT
+// =============================================
+
+function stripHTML(html) {
+  const doc = new DOMParser().parseFromString(
+    String(html || ""),
+    "text/html"
+  );
+
+  return (doc.body.textContent || "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeText(text) {
+  return String(text || "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// =============================================
+// POSITIVE NEWS FILTER
+// =============================================
+
+function isPositiveStory(item) {
+
+  const text = (
+    item.title + " " + item.description
+  ).toLowerCase();
+
+  // Reject stories containing serious negative topics.
+  if (
+    CONFIG.negativeKeywords.some(keyword =>
+      text.includes(keyword)
+    )
+  ) {
+    return false;
+  }
+
+  // Prioritise constructive, uplifting stories.
+  return CONFIG.positiveKeywords.some(keyword =>
+    text.includes(keyword)
+  );
+}
+
+// =============================================
+// NEWS DATE FILTER
+// =============================================
+
+function isRecent(item) {
+
+  if (!item.pubDate) return false;
+
+  const published = new Date(item.pubDate).getTime();
+
+  if (Number.isNaN(published)) return false;
+
+  const age = Date.now() - published;
+
+  return age >= -5 * 60 * 1000 &&
+         age <= 24 * 60 * 60 * 1000;
+}
+
+// =============================================
+// FETCH A SINGLE NEWSPAPER FEED
+// =============================================
+
+async function fetchNewsFeed(feed) {
+
+  const endpoint =
+    "https://api.rss2json.com/v1/api.json?rss_url=" +
+    encodeURIComponent(feed.url);
+
+  const result = await fetchWithTimeout(endpoint, 12000);
+
+  if (result.status !== "ok" ||
+      !Array.isArray(result.items)) {
+    throw new Error("Invalid RSS response");
+  }
+
+  return result.items.map(item => {
+
+    const title = normalizeText(stripHTML(item.title));
+
+    const description = normalizeText(
+      stripHTML(item.description || item.content || "")
+    );
+
+    return {
+      title,
+      description: description ||
+        "Read the original report for further details.",
+      link: item.link || "",
+      pubDate: item.pubDate || "",
+      newspaper: feed.newspaper,
+      feedURL: feed.url
+    };
+
+  });
+}
+
+// =============================================
+// FETCH ALL INDIAN NEWSPAPER FEEDS
+// =============================================
+
+async function fetchAllNews() {
+
+  const results = await Promise.allSettled(
+    CONFIG.newsFeeds.map(feed => fetchNewsFeed(feed))
+  );
+
+  const stories = [];
+
+  results.forEach(result => {
+
+    if (result.status !== "fulfilled") {
+      console.warn("A newspaper feed was unavailable:", result.reason);
+      return;
+    }
+
+    result.value.forEach(story => {
+
+      if (!story.title || !story.link) return;
+
+      if (!isRecent(story)) return;
+
+      if (!isPositiveStory(story)) return;
+
+      // Use URL as primary identity and title as fallback.
+      const key = getStoryKey(story);
+
+      if (!stories.some(existing =>
+        getStoryKey(existing) === key
+      )) {
+        stories.push(story);
+      }
+
+    });
+  });
+
+  stories.sort((a, b) =>
+    new Date(b.pubDate) - new Date(a.pubDate)
+  );
+
+  return stories;
+}
+
+// =============================================
+// STORY IDENTITY
+// =============================================
+
+function getStoryKey(story) {
+
+  if (story.link) {
+    try {
+      const url = new URL(story.link);
+      url.hash = "";
+      url.search = "";
+      return url.href.toLowerCase();
+    } catch (_) {}
+  }
+
+  return normalizeText(story.title).toLowerCase();
+}
+
+// =============================================
+// PICK A DIFFERENT STORY
+// =============================================
+
+function selectDifferentStory() {
+
+  if (!newsPool.length) return null;
+
+  const currentKey = currentStory
+    ? getStoryKey(currentStory)
+    : null;
+
+  // First preference: stories never displayed before.
+  let candidates = newsPool.filter(story => {
+    const key = getStoryKey(story);
+
+    return key !== currentKey &&
+           !seenStories.has(key);
+  });
+
+  // If every available story has been shown,
+  // start a new cycle while still excluding the current story.
+  if (!candidates.length) {
+
+    seenStories.clear();
+
+    candidates = newsPool.filter(story =>
+      getStoryKey(story) !== currentKey
+    );
+  }
+
+  // Do not repeat the current story when no alternative exists.
+  if (!candidates.length) {
+    return null;
+  }
+
+  const selected = candidates[
+    Math.floor(Math.random() * candidates.length)
+  ];
+
+  seenStories.add(getStoryKey(selected));
+
+  return selected;
+}
+
+// =============================================
+// DISPLAY WORD
+// =============================================
+
+function displayWord(data) {
+
+  currentWord = data.word;
+  currentMeaning = data.meaning;
+
+  $("word").textContent = data.word;
+
+  $("word").classList.remove("loading-placeholder");
+
+  $("meaning").textContent = data.meaning + ".";
+}
+
+// =============================================
+// DISPLAY NEWS
+// =============================================
+
+function displayStory(story) {
+
+  if (!story) return;
+
+  currentStory = story;
+
+  // Dynamic newspaper name.
+  $("newspaper").textContent = story.newspaper;
+
+  $("headline").textContent = `"${story.title}"`;
+
+  $("description").textContent = story.description;
+
+  const source = $("source");
+  source.replaceChildren();
+
+  const label = document.createElement("span");
+  label.textContent = "SOURCE: ";
+  source.appendChild(label);
+
+  if (story.link) {
+
+    const link = document.createElement("a");
+
+    link.href = story.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "OPEN ORIGINAL REPORT ↗";
+
+    source.appendChild(link);
+
+  } else {
+
+    const unavailable = document.createElement("span");
+    unavailable.textContent = "ORIGINAL URL UNAVAILABLE";
+
+    source.appendChild(unavailable);
+  }
+
+  $("readBtn").disabled = !story.link;
+}
+
+// =============================================
+// LOADING STATE
+// =============================================
+
+function setLoading(loading) {
+
+  isLoading = loading;
+
+  const button = $("shuffleBtn");
+
+  button.disabled = loading;
+
+  if (loading) {
+
+    button.innerHTML =
+      '<span class="spinner"></span> Preparing Edition...';
+
+  } else {
+
+    button.innerHTML = "↻ &nbsp; Shuffle Edition";
+  }
+}
+
+// =============================================
+// SHUFFLE EDITION
+// =============================================
+
+async function shuffleEdition() {
+
+  if (isLoading) return;
+
+  setLoading(true);
+
+  $("status").textContent =
+    "Finding another inspirational story and a new word...";
+
+  try {
+
+    // Fetch the new vocabulary and news simultaneously.
+    const [word, stories] = await Promise.all([
+      getRandomWord(),
+      fetchAllNews()
+    ]);
+
+    displayWord(word);
+
+    // Update the pool if fresh stories were successfully retrieved.
+    if (stories.length) {
+      newsPool = stories;
+    }
+
+    // Pick an article different from the current one.
+    const nextStory = selectDifferentStory();
+
+    if (nextStory) {
+
+      displayStory(nextStory);
+
+      $("status").textContent =
+        `${newsPool.length} inspirational stories available · New edition ready.`;
+
+    } else if (currentStory) {
+
+      // Never pretend that a repeated article is a new story.
+      $("status").textContent =
+        "No other eligible story is available right now. Try again later.";
+
+    } else {
+
+      $("newspaper").textContent = "Newscape";
+
+      $("headline").textContent =
+        "Today's inspirational news is taking a moment to arrive.";
+
+      $("description").textContent =
+        "We couldn't retrieve a verified inspirational article from the available Indian newspaper feeds. Please try again shortly.";
+
+      $("source").textContent = "SOURCE: NEWS FEEDS UNAVAILABLE";
+
+      $("readBtn").disabled = true;
+
+      $("status").textContent =
+        "News services unavailable. Your vocabulary is ready.";
+    }
+
+  } catch (error) {
+
+    console.error("Edition error:", error);
+
+    $("status").textContent =
+      "Some services are unavailable. Please try again.";
+
+  } finally {
+
+    setLoading(false);
+  }
+}
+
+// =============================================
+// OPEN ORIGINAL NEWS ARTICLE
+// =============================================
+
+function readArticle() {
+
+  if (!currentStory || !currentStory.link) {
+    $("status").textContent =
+      "No original article URL is available.";
+    return;
+  }
+
+  try {
+
+    const url = new URL(currentStory.link);
+
+    if (!["https:", "http:"].includes(url.protocol)) {
+      throw new Error("Invalid URL");
+    }
+
+    window.open(
+      url.href,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    $("status").textContent =
+      "Unable to open this article.";
+  }
+}
+
+// =============================================
+// COPY DIGEST
+// =============================================
+
+function getDigestText() {
+
+  return [
+    `Date: ${$("date").textContent}`,
+    "",
+    `Newspaper: ${$("newspaper").textContent}`,
+    "",
+    `New Words: ${currentWord || "Unavailable"} - ${currentMeaning || "Unavailable"}.`,
+    "",
+    `The Most Compelling Headline Read: ${$("headline").textContent}`,
+    "",
+    `Description - ${$("description").textContent}`
+  ].join("\n");
+}
+
+async function copyDigest() {
+
+  const text = getDigestText();
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+      await navigator.clipboard.writeText(text);
+
+    } else {
+
+      const textarea = document.createElement("textarea");
+
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const successful = document.execCommand("copy");
+
+      textarea.remove();
+
+      if (!successful) throw new Error("Copy failed");
+    }
+
+    $("status").textContent =
+      "Digest copied successfully!";
+
+    const button = $("copyBtn");
+
+    button.textContent = "Copied ✓";
+
+    setTimeout(() => {
+      button.textContent = "Copy Digest";
+    }, 1800);
+
+  } catch (error) {
+
+    console.error(error);
+
+    $("status").textContent =
+      "Clipboard unavailable. Please copy manually.";
+  }
+}
+
+// =============================================
+// INITIALIZATION
+// =============================================
+
+async function initialize() {
+
+  updateDate();
+
+  await shuffleEdition();
+}
+
+initialize();
+
+</script>
+</body>
+</html>
